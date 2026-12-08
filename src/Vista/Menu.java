@@ -10,8 +10,8 @@ public class Menu {
 
     public static void mostrarMenu() {
         Propiedades propiedades = new PropiedadesFile();
-        String[] opciones = {"Crear archivo", "Verificar si existe archivo", "Crear carpeta",
-                "Renombrar archivo", "Seleccionar carpeta", "Mostrar propiedades", "Ayuda", "Salir"};
+        String[] opciones = {"Propiedades de archivo", "Propiedades de carpeta",
+                "Renombrar archivo", "Eliminar archivo", "Ayuda", "Salir"};
         String opcion;
 
         do {
@@ -23,31 +23,24 @@ public class Menu {
             }
 
             switch (opcion) {
-                case "Crear archivo":
-                    String nombreArchivo = JOptionPane.showInputDialog("Escriba el nombre del archivo (ej. datos.txt)");
-                    if (nombreArchivo != null && !nombreArchivo.isEmpty()) {
-                        propiedades.crearArchivos(nombreArchivo);
+                case "Propiedades de archivo":
+                    String rutaArchivo = propiedades.Seleccionafile();
+                    if (!rutaArchivo.isEmpty()) {
+                        propiedades.mostrarPropiedades(rutaArchivo);
                     }
                     break;
 
-                case "Verificar si existe archivo":
-                    String rutaExiste = propiedades.Seleccionafile();
-                    if (!rutaExiste.isEmpty()) {
-                        propiedades.existeArchivo(rutaExiste);
-                    }
-                    break;
-
-                case "Crear carpeta":
-                    String nombreCarpeta = JOptionPane.showInputDialog("Escriba el nombre de la carpeta");
-                    if (nombreCarpeta != null && !nombreCarpeta.isEmpty()) {
-                        propiedades.crearCarpeta(nombreCarpeta);
+                case "Propiedades de carpeta":
+                    String rutaCarpeta = propiedades.seleccionarCarpeta();
+                    if (!rutaCarpeta.isEmpty()) {
+                        propiedades.mostrarPropiedades(rutaCarpeta);
                     }
                     break;
 
                 case "Renombrar archivo":
                     String rutaActual = propiedades.Seleccionafile();
                     if (!rutaActual.isEmpty()) {
-                        String nuevoNombre = JOptionPane.showInputDialog("Escriba el nuevo nombre");
+                        String nuevoNombre = JOptionPane.showInputDialog("Escriba el nuevo nombre (con extensión)");
                         if (nuevoNombre != null && !nuevoNombre.isEmpty()) {
                             String carpetaPadre = new File(rutaActual).getParent();
                             propiedades.renombrarArchivo(rutaActual, carpetaPadre + File.separator + nuevoNombre);
@@ -55,17 +48,10 @@ public class Menu {
                     }
                     break;
 
-                case "Seleccionar carpeta":
-                    String rutaCarpeta = propiedades.seleccionarCarpeta();
-                    if (!rutaCarpeta.isEmpty()) {
-                        TJOption.verDatos("Carpeta seleccionada", rutaCarpeta);
-                    }
-                    break;
-
-                case "Mostrar propiedades":
-                    String ruta = propiedades.Seleccionafile();
-                    if (!ruta.isEmpty()) {
-                        propiedades.mostrarPropiedades(ruta);
+                case "Eliminar archivo":
+                    String rutaEliminar = propiedades.Seleccionafile();
+                    if (!rutaEliminar.isEmpty()) {
+                        propiedades.eliminarArchivo(rutaEliminar);
                     }
                     break;
 

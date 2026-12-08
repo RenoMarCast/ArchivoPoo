@@ -3,6 +3,7 @@ package Modelo;
 import Vista.TJOption;
 
 import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileSystemView;
 import java.awt.Desktop;
 import java.io.File;
@@ -10,7 +11,7 @@ import java.io.IOException;
 
 public class PropiedadesFile implements Propiedades {
 
-    // Cambia esta ruta por la de un archivo que exista en tu computadora
+    // Cambia esta ruta por la de tu diapositiva de ayuda
     private static final String RUTA_AYUDA = "C:/Users/erick/Documents/Archivo.pps";
 
     @Override
@@ -38,7 +39,20 @@ public class PropiedadesFile implements Propiedades {
 
     @Override
     public void eliminarArchivo(String nombreArchivo) {
-
+        File archivo = new File(nombreArchivo);
+        if (!archivo.exists())
+            TJOption.mostrarError("El archivo no existe");
+        else {
+            int respuesta = JOptionPane.showConfirmDialog(null,
+                    "¿Seguro que desea eliminar?\n" + archivo.getAbsolutePath(),
+                    "Eliminar archivo", JOptionPane.YES_NO_OPTION);
+            if (respuesta == JOptionPane.YES_OPTION) {
+                if (archivo.delete())
+                    TJOption.verDatos("Eliminar", "✅ Archivo eliminado");
+                else
+                    TJOption.mostrarError("❌ No se pudo eliminar el archivo");
+            }
+        }
     }
 
     @Override
