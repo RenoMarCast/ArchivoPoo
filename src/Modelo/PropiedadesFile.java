@@ -11,8 +11,8 @@ import java.io.IOException;
 
 public class PropiedadesFile implements Propiedades {
 
-    // Cambia esta ruta por la de tu diapositiva de ayuda
-    private static final String RUTA_AYUDA = "C:/Users/erick/Documents/Archivo.pps";
+    // PDF de ayuda
+    private static final String RUTA_AYUDA = "C:/Users/erick/Downloads/tema_5.pdf";
 
     @Override
     public void crearArchivos(String nombreArchivo) {
@@ -117,11 +117,11 @@ public class PropiedadesFile implements Propiedades {
     @Override
     public void ayuda() {
         try {
-            File archivoPowerPoint = new File(RUTA_AYUDA);
+            File archivoPdf = new File(RUTA_AYUDA);
             // Verificar si el archivo existe
-            if (archivoPowerPoint.exists())
+            if (archivoPdf.exists())
                 // Abrir archivo
-                Desktop.getDesktop().open(archivoPowerPoint);
+                Desktop.getDesktop().open(archivoPdf);
             else
                 TJOption.mostrarError("Lo siento, el archivo no existe");
         } catch (IOException e) {
