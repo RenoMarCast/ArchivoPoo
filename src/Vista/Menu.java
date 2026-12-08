@@ -1,5 +1,6 @@
 package Vista;
 
+import Modelo.Propiedades;
 import Modelo.PropiedadesFile;
 
 import javax.swing.JOptionPane;
@@ -8,9 +9,9 @@ import java.io.File;
 public class Menu {
 
     public static void mostrarMenu() {
-        PropiedadesFile propiedades = new PropiedadesFile();
+        Propiedades propiedades = new PropiedadesFile();
         String[] opciones = {"Crear archivo", "Verificar si existe archivo", "Crear carpeta",
-                "Renombrar archivo", "Mostrar propiedades", "Salir"};
+                "Renombrar archivo", "Seleccionar carpeta", "Mostrar propiedades", "Ayuda", "Salir"};
         String opcion;
 
         do {
@@ -54,11 +55,22 @@ public class Menu {
                     }
                     break;
 
+                case "Seleccionar carpeta":
+                    String rutaCarpeta = propiedades.seleccionarCarpeta();
+                    if (!rutaCarpeta.isEmpty()) {
+                        TJOption.verDatos("Carpeta seleccionada", rutaCarpeta);
+                    }
+                    break;
+
                 case "Mostrar propiedades":
                     String ruta = propiedades.Seleccionafile();
                     if (!ruta.isEmpty()) {
                         propiedades.mostrarPropiedades(ruta);
                     }
+                    break;
+
+                case "Ayuda":
+                    propiedades.ayuda();
                     break;
             }
         } while (!opcion.equals("Salir"));

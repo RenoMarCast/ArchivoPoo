@@ -2,12 +2,16 @@ package Modelo;
 
 import Vista.TJOption;
 
-import javax.swing.*;
+import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileSystemView;
+import java.awt.Desktop;
 import java.io.File;
 import java.io.IOException;
 
 public class PropiedadesFile implements Propiedades {
+
+    // Cambia esta ruta por la de un archivo que exista en tu computadora
+    private static final String RUTA_AYUDA = "C:/Users/erick/Documents/Archivo.pps";
 
     @Override
     public void crearArchivos(String nombreArchivo) {
@@ -21,11 +25,6 @@ public class PropiedadesFile implements Propiedades {
         } catch (IOException e) {
             TJOption.mostrarError("❌ Error al crear archivo: " + e.getMessage());
         }
-    }
-
-    @Override
-    public void crearArchivo(String nombreArchivo) {
-
     }
 
     @Override
@@ -85,11 +84,6 @@ public class PropiedadesFile implements Propiedades {
     }
 
     @Override
-    public String SeleccionarCarpeta() {
-        return "";
-    }
-
-    @Override
     public String seleccionarCarpeta() {
         JFileChooser selector = new JFileChooser(FileSystemView.getFileSystemView());
         selector.setDialogTitle("✅ Seleccione solo una carpeta");
@@ -108,9 +102,20 @@ public class PropiedadesFile implements Propiedades {
 
     @Override
     public void ayuda() {
-
+        try {
+            File archivoPowerPoint = new File(RUTA_AYUDA);
+            // Verificar si el archivo existe
+            if (archivoPowerPoint.exists())
+                // Abrir archivo
+                Desktop.getDesktop().open(archivoPowerPoint);
+            else
+                TJOption.mostrarError("Lo siento, el archivo no existe");
+        } catch (IOException e) {
+            TJOption.mostrarError("Error al abrir el archivo:\n" + e.getMessage());
+        }
     }
 
+    @Override
     public void mostrarPropiedades(String nombreArchivo) {
         File archivo = new File(nombreArchivo);
         if (!archivo.exists())
